@@ -47,7 +47,7 @@ col1, col2 = st.columns(2)
 audio_bytes = None
 
 with col1:
-    rec = mic_recorder(start_prompt="Record Live ", stop_prompt="Stop ⏹️", key="mic")
+    rec = mic_recorder(start_prompt="Record Live ", stop_prompt="Stop", key="mic")
     if rec: audio_bytes = rec['bytes']
 
 with col2:
@@ -68,7 +68,7 @@ if audio_bytes:
                     model="whisper-large-v3",
                     response_format="text"
                 )
-        st.success(f"✅ Transcription: {transcript}")
+        st.success(f"Transcription: {transcript}")
 
         # Step 2: Intent Classification
         intents = get_intents(transcript)
